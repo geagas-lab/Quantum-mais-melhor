@@ -265,7 +265,7 @@ public final class FacilityScreen extends QuiMachineScreen<FacilityMenu> {
 
     private void generator(GuiGraphicsExtractor g, GeneratorFacility m) {
         box(g, 13, 55, 153, 125, CRT);
-        fitted(g, tr("generator.delivery", m.lastOutput(), m.ratedPower()), 20, 62, 138, .94f, POWER);
+        fitted(g, tr("generator.delivery", m.lastOutput(), m.pulseFE() / 5), 20, 62, 138, .94f, POWER);
         fitted(g, tr("generator.buffer", m.charge(), ServiceHatch.CAPACITY), 20, 76, 138, .9f, TEXT);
         bar(g, 20, 89, 137, 6, m.charge(), ServiceHatch.CAPACITY, POWER);
         fitted(g, tr(m.wet() ? "generator.water" : "facility.coolant", m.supply()), 20, 103, 138, .98f, COLD);

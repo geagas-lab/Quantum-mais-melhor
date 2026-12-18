@@ -244,6 +244,9 @@ public class ModItems {
     public static final DeferredItem<BlockItem> CORE_REACTOR = ITEMS.registerSimpleBlockItem(ModBlocks.CORE_REACTOR);
     public static final DeferredItem<Item> CORE_CHARGE = ITEMS.registerSimpleItem("core_charge");
     public static final DeferredItem<Item> SPENT_MATRIX = ITEMS.registerSimpleItem("spent_matrix");
+    public static final DeferredItem<BlockItem> RESONANT_STRUT = ITEMS.registerSimpleBlockItem(ModBlocks.RESONANT_STRUT);
+    public static final DeferredItem<BlockItem> PRISM_HEAD = ITEMS.registerSimpleBlockItem(ModBlocks.PRISM_HEAD);
+    public static final DeferredItem<BlockItem> CRYSTAL_REACTOR = ITEMS.registerSimpleBlockItem(ModBlocks.CRYSTAL_REACTOR);
     public static final DeferredItem<Item> FLOUR = ITEMS.registerSimpleItem("flour");
     public static final DeferredItem<Item> WOOD_PULP = ITEMS.registerSimpleItem("wood_pulp");
     public static final DeferredItem<Item> BREAD_DOUGH = ITEMS.registerSimpleItem("bread_dough");

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "quantumindustries:crystal_reactor",
+    "quantumindustries:prism_head",
+    "quantumindustries:resonant_strut",
     "quantumindustries:core_reactor",
     "quantumindustries:fe_outlet",
     "quantumindustries:water_inlet",

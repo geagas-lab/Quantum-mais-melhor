@@ -188,6 +188,21 @@ public final class FacilityRenderer implements BlockEntityRenderer<Facility, Fac
             mesh.beam(new Vec3(.5, 1, 1.5), new Vec3(.5, 2, 1.5), .05 + pulse * .065, 0x77fff1, 245);
             ring(mesh, new Vec3(.5, 1.25 + pulse * .50, 1.5), .41, 0x83faff, .027);
             mesh.sparkle(new Vec3(.5, 1.5, 1.5), .24 + .21 * pulse, 0xffcc72);
+        } else if (f.assembly == ProcessAssembly.CRYSTAL_REACTOR) {
+            int r = 2 + f.tier;
+            var center = new Vec3(.5, 2.2 + .19 * Math.sin(f.motion * Math.TAU / 60), .5 + r);
+            double pulse = .5 + .5 * Math.cos(f.motion * Math.TAU / 30);
+            for (int i = 0; i < 4; i++) {
+                double a = i * Math.TAU / 4;
+                var head = new Vec3(.5 + Math.sin(a) * (r - .45), r + 1.56, .5 + r + Math.cos(a) * (r - .45));
+                double t = (f.motion / 20 + .25 * i) % 1;
+                var tip = center.lerp(head, t);
+                mesh.beam(center, head, .112, 0xb970ff, 174);
+                mesh.beam(tip, center.lerp(head, Math.min(t + .25, 1)), .057, 0x9effff, 247);
+                mesh.sparkle(head, .19 + pulse * .12, 0x7cfff5);
+                mesh.sparkle(tip, .21, 0xf9c2ff);
+            }
+            ring(mesh, new Vec3(.5, 1.10, .5 + r), .98 + .18 * pulse, 0x8a57dd, .051);
         } else if (f.assembly == ProcessAssembly.CORE_REACTOR) {
             int r = 3 + f.tier;
             Vec3 core = new Vec3(.5, r - .5, r + .5);

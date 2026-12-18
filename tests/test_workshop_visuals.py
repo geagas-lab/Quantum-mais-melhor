@@ -14,6 +14,9 @@ PROJECTS = EXPORTER["PROJECTS"]
 AXES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
 EPS = 1e-6
 ROTATIONS = {
+    "crystal_reactor": (1, {"prism"}),
+    "prism_head": (1, set()),
+    "resonant_strut": (1, set()),
     "core_reactor": (2, {"regulator"}),
     "fe_outlet": (2, set()),
     "water_inlet": (2, set()),

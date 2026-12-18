@@ -268,6 +268,8 @@ Use `-PproductionPreview=yard` para o cenário visual e `bash tools/verify-expan
 
 Uma Carga de Núcleo combina ametista, redstone e cerâmica refratária. A receita rende duas unidades. O reator converte cada unidade em eletricidade e uma Matriz Exaurida. As grandezas são regras fictícias do jogo.
 
+**De onde vem a ideia?** Em uma usina nuclear de fissão, o núcleo é a região do reator onde o combustível libera calor. Em usinas como as de Angra, um circuito leva esse calor até um gerador de vapor. O vapor gira a turbina acoplada ao gerador elétrico. No Quantum Industries, essa cadeia é condensada em pulsos de FE. A receita de ametista faz parte da ficção do mod.
+
 | Planta | Dissipadores de base → nominais | Potência de base → nominal | Pulsos e produção por carga | Água por carga |
 | --- | ---: | ---: | ---: | ---: |
 | 7×7×5 | 2 → 2 | 160 FE/t | 40 × 800 = 32.000 FE | 1.000 mB |
@@ -285,3 +287,28 @@ Para uma estação isolada, os 32.000 FE da versão pequena cabem na porta duas 
 [Vídeo da usina](https://raw.githubusercontent.com/geagas-lab/Quantum-mais-melhor/download-oficina/oficina/reator.mp4) · [Console](../design/industrial/core_reactor.bbmodel) · [Câmara](../design/industrial/converter_core.bbmodel) · [Visor](../design/industrial/pulse_window.bbmodel)
 
 Para reproduzir a cena, use `-PproductionPreview=reactor`. O cenário `bash tools/verify-expansion.sh reactor` monta em sobrevivência e reinicia o servidor com quatro pulsos registrados e 51 mB no tanque.
+
+## Reator de Cristal do End
+
+[![Prismas e captação no End em duas potências](qa/expansao/cristal.jpg)](https://raw.githubusercontent.com/geagas-lab/Quantum-mais-melhor/download-oficina/oficina/cristal.mp4)
+
+**A ideia vem do próprio jogo.** No Minecraft, o cristal emite um feixe que cura o dragão. Na oficina, os prismas captam um feixe fictício para gerar FE. Na física, a luz transporta energia. Uma célula fotovoltaica pode converter parte dela em eletricidade, enquanto um prisma desvia a luz. A conversão do feixe e o consumo de N₂ são regras desta máquina.
+
+Para alimentar um posto distante, leve ao End um console, as peças da planta, obsidiana, um Cristal do End e cilindros de nitrogênio. O console usa Condensado de Eco da linha atmosférica do End. Reserve uma área isolada de projéteis. O cristal mantém o comportamento normal do Minecraft, inclusive o risco de explosão ao sofrer dano.
+
+| Planta | Dissipadores de base → nominais | Potência de base → nominal | FE por pulso | N₂ por pulso |
+| --- | ---: | ---: | ---: | ---: |
+| 5×5×4 | 2 → 2 | 80 FE/t | 400 | 8 mB |
+| 7×7×5 | 2 → 4 | 80 → 160 FE/t | 800 | 12 mB |
+| 9×9×6 | 4 → 8 | 150 → 300 FE/t | 1.500 | 16 mB |
+
+1. Confira as setas dos quatro prismas de captação. Aponte as lentes para a obsidiana do centro. Termine a estrutura antes de colocar o cristal no pedestal.
+2. Ligue a porta da direita a um consumidor ou acumulador. Pela esquerda, entregue os cilindros e recolha os vazios. Um tubo pode fazer esse serviço. Se a porta de retorno lotar, retire os vazios para liberar outro cilindro.
+3. Use **Automático** para aproveitar a refrigeração instalada. Cada pulso nominal leva cinco ticks. **Nominal** pausa se o número de dissipadores cair. **Redstone** só gera com o console energizado por sinal.
+4. Confira a carga e a saída. A captação pausa quando falta o cristal, o resfriamento acaba ou a energia fica represada. Ela retorna sozinha após a correção. Use **Parar** para imobilizar o conjunto durante manutenção.
+
+O reator grande entrega 62 pulsos com um cilindro cheio. Os 8 mB restantes se somam ao próximo. O cristal permanece no pedestal. Um segundo cristal sobreposto bloqueia a captação.
+
+[Vídeo no End](https://raw.githubusercontent.com/geagas-lab/Quantum-mais-melhor/download-oficina/oficina/cristal.mp4) · [Console](../design/industrial/crystal_reactor.bbmodel) · [Prisma](../design/industrial/prism_head.bbmodel) · [Coluna](../design/industrial/resonant_strut.bbmodel)
+
+Reproduza a cena com `-PproductionPreview=crystal` e o cenário de recarga com `bash tools/verify-expansion.sh crystal`.

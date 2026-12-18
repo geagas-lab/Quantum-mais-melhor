@@ -26,7 +26,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 public abstract class Facility extends BlockEntity implements MachineStatusInspectable {
     public enum Action { START, STOP, SMALLER, LARGER, PROJECT, BELOW, ABOVE, FIND, BUILD, FINS, MODE, ACCESS, CLEAR }
     public enum Condition {
-        BLUEPRINT, HALTED, IDLE, INPUT, OUTPUT, POWER, COOLANT, RETURNS, TEMP, RUNNING, COMPLETE, OWNER, LOST, LIMIT, NO_NETWORK, EXPORT, NO_RULE, ORDERING, WATER, SATURATED, DISSIPATION, RESUME;
+        BLUEPRINT, HALTED, IDLE, INPUT, OUTPUT, POWER, COOLANT, RETURNS, TEMP, RUNNING, COMPLETE, OWNER, LOST, LIMIT, NO_NETWORK, EXPORT, NO_RULE, ORDERING, WATER, SATURATED, DISSIPATION, RESUME, DIMENSION, CRYSTAL, AMBIGUOUS;
         public Component text() { return tr("state." + name().toLowerCase(Locale.ROOT)); }
     }
     protected UUID owner;
@@ -51,6 +51,7 @@ public abstract class Facility extends BlockEntity implements MachineStatusInspe
             case CABINET_CONSOLE -> new Cabinet(pos, state);
             case DISPATCH_YARD -> new DispatchYard(pos, state);
             case CORE_REACTOR -> new CoreReactor(pos, state);
+            case CRYSTAL_REACTOR -> new CrystalReactor(pos, state);
         };
     }
     public static Component tr(String key, Object... args) {
