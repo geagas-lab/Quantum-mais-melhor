@@ -231,6 +231,10 @@ public class ModItems {
     public static final DeferredItem<Item> CALIBRATED_CORE = ITEMS.registerSimpleItem("calibrated_core");
     public static final DeferredItem<Item> CONTROL_CASE = ITEMS.registerSimpleItem("control_case");
     public static final DeferredItem<BlockItem> STOCK_READER = ITEMS.registerSimpleBlockItem(ModBlocks.STOCK_READER);
+    public static final DeferredItem<BlockItem> GANTRY_RAIL = ITEMS.registerSimpleBlockItem(ModBlocks.GANTRY_RAIL);
+    public static final DeferredItem<BlockItem> GANTRY_TROLLEY = ITEMS.registerSimpleBlockItem(ModBlocks.GANTRY_TROLLEY);
+    public static final DeferredItem<BlockItem> DISPATCH_YARD = ITEMS.registerSimpleBlockItem(ModBlocks.DISPATCH_YARD);
+    public static final DeferredItem<BlockItem> DISPATCH_TRACK = ITEMS.registerSimpleBlockItem(ModBlocks.DISPATCH_TRACK);
     public static final DeferredItem<Item> FLOUR = ITEMS.registerSimpleItem("flour");
     public static final DeferredItem<Item> WOOD_PULP = ITEMS.registerSimpleItem("wood_pulp");
     public static final DeferredItem<Item> BREAD_DOUGH = ITEMS.registerSimpleItem("bread_dough");

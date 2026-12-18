@@ -127,6 +127,18 @@ public class ModBlocks {
     public static final DeferredBlock<HatchBlock> STOCK_READER =
             BLOCKS.registerBlock("stock_reader", props -> new HatchBlock(props, HatchBlock.Type.STOCK_READER),
                     p -> p.strength(4f).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredBlock<ModuleBlock> GANTRY_RAIL =
+            BLOCKS.registerBlock("gantry_rail", ModuleBlock::new,
+                    p -> p.strength(4f).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredBlock<ModuleBlock> GANTRY_TROLLEY =
+            BLOCKS.registerBlock("gantry_trolley", ModuleBlock::new,
+                    p -> p.strength(4f).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredBlock<ConsoleBlock> DISPATCH_YARD =
+            BLOCKS.registerBlock("dispatch_yard", props -> new ConsoleBlock(props, ConsoleBlock.Type.DISPATCH_YARD),
+                    p -> p.strength(4f).sound(SoundType.METAL).noOcclusion());
+    public static final DeferredBlock<ModuleBlock> DISPATCH_TRACK =
+            BLOCKS.registerBlock("dispatch_track", ModuleBlock::new,
+                    p -> p.strength(4f).sound(SoundType.METAL).noOcclusion());
     public static final DeferredBlock<ModuleBlock> INVAR_FRAME =
             BLOCKS.registerBlock("invar_frame", ModuleBlock::new,
                     p -> p.strength(4f).sound(SoundType.METAL).noOcclusion());
@@ -167,7 +179,8 @@ public class ModBlocks {
                             STOCK_READER.get(), CRYOGENIC_INLET.get(), MATERIAL_INLET.get(), MATERIAL_OUTLET.get()), false));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<Facility>> FACILITY_ENTITY =
             BLOCK_ENTITIES.register("facility", () -> new BlockEntityType<>(Facility::create,
-                    Set.of(CALIBRATION_CHAMBER.get(), CABINET_CONSOLE.get()), false));
+                    Set.of(CALIBRATION_CHAMBER.get(),
+                            DISPATCH_YARD.get(), CABINET_CONSOLE.get()), false));
     public static final DeferredBlock<br.com.quantumindustries.block.ElectricalNetworkAnalyzerBlock> ELECTRICAL_NETWORK_ANALYZER =
             BLOCKS.registerBlock("electrical_network_analyzer",br.com.quantumindustries.block.ElectricalNetworkAnalyzerBlock::new,props->props.strength(2.5F).noOcclusion());
     public static final net.neoforged.neoforge.registries.DeferredHolder<BlockEntityType<?>,BlockEntityType<br.com.quantumindustries.block.entity.ElectricalNetworkAnalyzerBlockEntity>> ELECTRICAL_NETWORK_ANALYZER_ENTITY =

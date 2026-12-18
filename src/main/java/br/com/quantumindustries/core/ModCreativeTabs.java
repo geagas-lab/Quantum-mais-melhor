@@ -136,6 +136,10 @@ public final class ModCreativeTabs {
                     output.accept(ModItems.CALIBRATED_CORE.get());
                     output.accept(ModItems.CONTROL_CASE.get());
                     output.accept(ModItems.STOCK_READER.get());
+                    output.accept(ModItems.GANTRY_RAIL.get());
+                    output.accept(ModItems.GANTRY_TROLLEY.get());
+                    output.accept(ModItems.DISPATCH_YARD.get());
+                    output.accept(ModItems.DISPATCH_TRACK.get());
                     output.accept(ModItems.FLOUR.get());
                     output.accept(ModItems.WOOD_PULP.get());
                     output.accept(ModItems.BREAD_DOUGH.get());

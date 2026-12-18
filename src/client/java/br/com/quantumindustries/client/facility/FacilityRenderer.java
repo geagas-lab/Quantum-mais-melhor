@@ -7,6 +7,7 @@ import br.com.quantumindustries.core.ModBlocks;
 import br.com.quantumindustries.facility.Blueprint;
 import br.com.quantumindustries.facility.Cabinet;
 import br.com.quantumindustries.facility.Calibration;
+import br.com.quantumindustries.facility.DispatchYard;
 import br.com.quantumindustries.facility.Facility;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -36,10 +37,14 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class FacilityRenderer implements BlockEntityRenderer<Facility, FacilityRenderer.Frame> {
     private static final Identifier RAY = Identifier.fromNamespaceAndPath("quantumindustries", "textures/block/origin_ray.png");
     private final ItemModelResolver items;
+    private record Pallet(float x, int count, ItemStackRenderState model) {}
     private record Ghost(Vec3 pos, Vec3 arrow, int color, boolean first) {}
     public static final class Frame extends BlockEntityRenderState {
         final List<Ghost> ghosts = new ArrayList<>();
         final ItemStackRenderState specimen = new ItemStackRenderState();
+        final ItemStackRenderState trolley = new ItemStackRenderState();
+        final List<Pallet> pallets = new ArrayList<>();
+        float slide, lift;
         ProcessAssembly assembly;
         float facing, motion, time;
         int tier, heat, load, step;
@@ -55,6 +60,8 @@ public final class FacilityRenderer implements BlockEntityRenderer<Facility, Fac
         BlockEntityRenderer.super.extractRenderState(machine, f, partial, camera, overlay);
         f.ghosts.clear();
         f.specimen.clear();
+        f.trolley.clear();
+        f.pallets.clear();
         f.assembly = ProcessAssembly.of(machine.getBlockState());
         var level = machine.getLevel();
         if (level == null) return;
@@ -68,6 +75,19 @@ public final class FacilityRenderer implements BlockEntityRenderer<Facility, Fac
         f.step = machine.progress();
         if (machine instanceof Calibration && f.step > 0 && f.step < machine.duration())
             items.updateForTopItem(f.specimen, new ItemStack(ModItems.RAW_CORE.get()), ItemDisplayContext.FIXED, level, null, 0);
+        if (machine instanceof DispatchYard yard && yard.complete()) {
+            items.updateForTopItem(f.trolley, new ItemStack(ModItems.GANTRY_TROLLEY.get()), ItemDisplayContext.NONE, level, null, 0);
+            items.updateForTopItem(f.specimen, yard.cargo(), ItemDisplayContext.NONE, level, null, 0);
+            f.slide = yard.trolleyX(partial);
+            f.lift = yard.trolleyY(partial);
+            for (int i = 0; i < yard.bays(); i++) {
+                if (yard.target(i) == null || yard.stored(i) <= 0) continue;
+                var model = new ItemStackRenderState();
+                items.updateForTopItem(model, yard.target(i).icon(), ItemDisplayContext.NONE, level, null, 0);
+                int count = Math.clamp(1 + yard.stored(i) / 5, 1, 3);
+                f.pallets.add(new Pallet(.5f - yard.offset(i), count, model));
+            }
+        }
         if (!machine.projected()) return;
         for (var cell : machine.plan().cells()) {
             if (cell.layer() != machine.layer()) continue;
@@ -93,7 +113,8 @@ public final class FacilityRenderer implements BlockEntityRenderer<Facility, Fac
         pose.mulPose(Axis.YP.rotationDegrees(f.facing));
         pose.translate(-.5, 0, -.5);
         f.assembly.submit(pose, f.motion / 60, f.active ? 1 : 0, collector, f.lightCoords);
-        if (!f.specimen.isEmpty()) {
+        if (!f.trolley.isEmpty()) trolley(f, pose, collector);
+        else if (!f.specimen.isEmpty()) {
             pose.pushPose();
             pose.translate(.5, 1.5, 1.5);
             pose.mulPose(Axis.YP.rotationDegrees(f.motion * 3.5f));
@@ -103,6 +124,40 @@ public final class FacilityRenderer implements BlockEntityRenderer<Facility, Fac
         }
         if (f.active) collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(RAY),
                 (matrix, out) -> cycle(new BeamMesh(matrix, out), f));
+        pose.popPose();
+    }
+
+    private static void trolley(Frame f, PoseStack pose, SubmitNodeCollector collector) {
+        for (var pallet : f.pallets) for (int i = 0; i < pallet.count; i++) {
+            pose.pushPose();
+            pose.translate(pallet.x, 1.246, 1.28 + .42 * i);
+            pose.mulPose(Axis.YP.rotationDegrees(180));
+            pose.mulPose(Axis.XP.rotationDegrees(15));
+            pose.scale(.69f, .69f, .69f);
+            pallet.model.submit(pose, collector, f.lightCoords, 655360, 0);
+            pose.popPose();
+        }
+        pose.pushPose();
+        pose.translate(.5 + f.slide, 0, .5);
+        pose.pushPose();
+        pose.translate(0, f.tier + 1.67, 0);
+        pose.scale(.67f, .67f, .67f);
+        f.trolley.submit(pose, collector, f.lightCoords, 655360, 0);
+        pose.popPose();
+        if (!f.specimen.isEmpty()) {
+            collector.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(RAY), (matrix, out) -> {
+                var m = new BeamMesh(matrix, out);
+                for (int i : new int[]{-1, 1}) {
+                    var base = new Vec3(.16 * i, f.lift + .03, 0);
+                    m.beam(new Vec3(.24 * i, f.tier + 1.52, 0), base, .043, 0xd59341, 255);
+                    m.sparkle(base, .1, 0x73fff5);
+                }
+            });
+            pose.translate(0, f.lift, 0);
+            pose.mulPose(Axis.YP.rotationDegrees(180 + 9 * (float) Math.sin(f.motion * .15)));
+            pose.scale(.42f, .42f, .42f);
+            f.specimen.submit(pose, collector, f.lightCoords, 655360, 0);
+        }
         pose.popPose();
     }
 
@@ -158,7 +213,7 @@ public final class FacilityRenderer implements BlockEntityRenderer<Facility, Fac
     }
     @Override public AABB getRenderBoundingBox(Facility machine) {
         var box = new AABB(machine.getBlockPos());
-        if (!machine.projected() && !machine.running()) return box;
+        if (!machine.projected() && !machine.running() && !(machine instanceof DispatchYard)) return box;
         var plan = machine.plan();
         int side = Math.max(plan.depth(), plan.width());
         return box.inflate(side + 1, 1, side + 1).expandTowards(0, plan.height(), 0);

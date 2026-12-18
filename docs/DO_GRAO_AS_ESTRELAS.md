@@ -235,3 +235,29 @@ Abra o **Computador Quântico** e pressione **Central**, no canto inferior direi
 [Vídeo da consulta](https://raw.githubusercontent.com/geagas-lab/Quantum-mais-melhor/download-oficina/oficina/central.mp4) · [Leitor no Blockbench](../design/industrial/stock_reader.bbmodel)
 
 Reproduza a consulta com `-PproductionPreview=central` e a verificação em servidor com `bash tools/verify-expansion.sh central`. O cenário do vídeo abastece o banco com uma célula de exemplo e simula uma queda de cabo durante a busca.
+
+## Pátio de Expedição
+
+[![Ponte do pátio, programação das rotas e reposição de cobre](qa/expansao/patio.jpg)](https://raw.githubusercontent.com/geagas-lab/Quantum-mais-melhor/download-oficina/oficina/patio.mp4)
+
+Use o Pátio quando quiser manter várias linhas abastecidas. Cada saída da frente guarda uma peça e uma meta. O estoque de um barril servido pelo tubo fica fora dessa meta. Se o tubo retirar a produção continuamente, a rota continuará encomendando.
+
+| Pátio | Saídas e entradas | Limite por viagem | Custo por item enviado | Ida e retorno |
+| --- | ---: | ---: | ---: | ---: |
+| 5×5×3 | 2 de cada | 4 | 6 FE | 45 ticks |
+| 7×7×4 | 4 de cada | 8 | 4 FE | 40 ticks |
+| 9×9×5 | 6 de cada | 16 | 2 FE | 35 ticks |
+
+1. Fabrique um Carro de Içamento, Trilhos de Pórtico e o Pátio de Expedição. Escolha o tamanho no console e monte as camadas da planta. As mesas de roletes alinham as entradas traseiras e as saídas frontais.
+2. Conecte a tomada traseira ao Cabo de Dados de **um** Computador Quântico do mesmo jogador. Abra o computador e ative **Liberar saída**. Ligue FE no lado esquerdo do pátio e alimente o computador e as máquinas de produção.
+3. Abasteça as entradas traseiras com tubos ou à mão. O Pátio transfere materiais para as entradas do computador por 2 FE cada. As portas de trás alimentam um estoque comum. Os Leitores de Estoque continuam só para consulta.
+4. Em **Rotas**, escolha o número da saída, clique no item, selecione uma meta de 1, 4, 8, 16, 32 ou 64 e pressione **Gravar meta**. O limite da pilha é respeitado. Volte a **Operação** e ligue.
+5. Conecte os tubos na frente das saídas. Um comparador junto ao console mede a fração de metas completas. Com três das quatro atendidas, o sinal vale 11. Todas completas dão 15.
+
+O perfil **Produzir e distribuir** usa as entregas já disponíveis e encomenda as unidades que faltam. **Somente distribuir** escoa o que estiver pronto. **Produzir com sinal de redstone** permite novos envios quando o console recebe sinal. Uma viagem já iniciada termina. A energia do envio é debitada na retirada da carga.
+
+No vídeo, a segunda saída mantém 16 barras de cobre. Ao retirar 12, confira o movimento do carro e o retorno a 16. Para trocar o produto, retire a peça anterior. Uma saída bloqueada mostra a posição a corrigir. Para recuperar uma carga interrompida, pare e use **Desengatar**. Ao interromper uma rota, o computador deixa de iniciar novos lotes dela. O que já estava sendo fabricado volta ao estoque ao terminar.
+
+[Vídeo do Pátio](https://raw.githubusercontent.com/geagas-lab/Quantum-mais-melhor/download-oficina/oficina/patio.mp4) · [Console](../design/industrial/dispatch_yard.bbmodel) · [Carro](../design/industrial/gantry_trolley.bbmodel) · [Trilho](../design/industrial/gantry_rail.bbmodel) · [Mesa](../design/industrial/dispatch_track.bbmodel)
+
+Use `-PproductionPreview=yard` para o cenário visual e `bash tools/verify-expansion.sh yard` para o servidor com reinício, interrupção da ponte, falta de receita, saída obstruída, sinal de redstone e perda de rede.

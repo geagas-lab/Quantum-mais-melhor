@@ -108,9 +108,15 @@ public final class TechnologyCatalog {
                 "optical_cradle:cabinet_console");
         group(nodes, Family.PRODUCTS, 4, "optical_capsule:-", "raw_core:-", "calibrated_core:-", "control_case:-");
         group(nodes, Family.LOGISTICS, 4, "stock_reader");
+        group(nodes, Family.LOGISTICS, 4, "dispatch_yard", "gantry_rail:dispatch_yard", "gantry_trolley:dispatch_yard", "dispatch_track:dispatch_yard");
         NODES = java.util.Collections.unmodifiableMap(nodes);
 
         var edges = new ArrayList<Edge>();
+        link(edges, Relation.POWER, "fe_inlet>dispatch_yard");
+        link(edges, Relation.DATA, "data_socket>dispatch_yard", "dispatch_yard>quantum_computer");
+        link(edges, Relation.ITEM, "material_inlet>dispatch_yard", "dispatch_yard>material_outlet");
+        link(edges, Relation.PROCESS, "bronze_gear>gantry_trolley", "gantry_trolley>dispatch_yard");
+        link(edges, Relation.ENVIRONMENT, "gantry_rail>dispatch_yard", "dispatch_track>dispatch_yard");
         link(edges, Relation.DATA, "data_bus>stock_reader", "stock_reader>quantum_computer");
         link(edges, Relation.DATA, "data_bus>data_socket", "data_socket>quantum_computer");
         link(edges, Relation.POWER, "copper_busbar>fe_inlet");
@@ -260,6 +266,7 @@ public final class TechnologyCatalog {
                 "copper_busbar>insulated_conduit", "primitive_water_wheel>medium_water_wheel", "medium_water_wheel>large_water_wheel");
         EDGES = List.copyOf(edges);
         CHAINS = List.of(
+                chain("dispatch", ChainKind.PRODUCTION, "bronze_gear", "gantry_trolley", "dispatch_yard", "material_outlet"),
                 chain("survey", ChainKind.PRODUCTION, "data_bus", "stock_reader", "quantum_computer"),
                 chain("calibrate", ChainKind.PRODUCTION, "optical_capsule", "circuit_engraver", "raw_core", "calibration_chamber",
                         "calibrated_core"),

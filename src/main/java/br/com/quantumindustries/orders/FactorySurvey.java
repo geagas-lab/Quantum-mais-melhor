@@ -90,7 +90,7 @@ public final class FactorySurvey {
             lot(cpu, desk.inventory().getItem(i), i < QuantumComputer.INPUT_END ? READY : DELIVERY);
         for (int i = 0; i < desk.queued(); i++) {
             var t = desk.order(i);
-            queue.add(new Task(t.part().item(), t.serial(), t.total(), t.delivered(), t.automatic()));
+            queue.add(new Task(t.part().item(), t.serial(), t.total(), t.delivered(), t.managed()));
         }
         if (desk.cabinet() != null) site(desk.cabinet());
         if (!network.conflict() && !network.oversized()) {
@@ -167,7 +167,7 @@ public final class FactorySurvey {
             n2 += hatch.coolant();
         }
         int id = node(site, site.statusDetail(), fe, cap, n2, site.heat(), percent(site),
-                switch (site.condition()) { case RUNNING, IDLE, COMPLETE, HALTED -> false; default -> true; });
+                switch (site.condition()) { case RUNNING, IDLE, COMPLETE, HALTED, ORDERING -> false; default -> true; });
         for (var stack : site.workInProgress()) lot(id, stack, WORKING);
         for (var hatch : parts) {
             lot(id, hatch.stock(), WORKING);

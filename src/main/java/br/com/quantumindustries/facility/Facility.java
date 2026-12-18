@@ -26,7 +26,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 public abstract class Facility extends BlockEntity implements MachineStatusInspectable {
     public enum Action { START, STOP, SMALLER, LARGER, PROJECT, BELOW, ABOVE, FIND, BUILD, FINS, MODE, ACCESS, CLEAR }
     public enum Condition {
-        BLUEPRINT, HALTED, IDLE, INPUT, OUTPUT, POWER, COOLANT, RETURNS, TEMP, RUNNING, COMPLETE, OWNER, LOST, LIMIT, NO_NETWORK;
+        BLUEPRINT, HALTED, IDLE, INPUT, OUTPUT, POWER, COOLANT, RETURNS, TEMP, RUNNING, COMPLETE, OWNER, LOST, LIMIT, NO_NETWORK, EXPORT, NO_RULE, ORDERING;
         public Component text() { return tr("state." + name().toLowerCase(Locale.ROOT)); }
     }
     protected UUID owner;
@@ -49,6 +49,7 @@ public abstract class Facility extends BlockEntity implements MachineStatusInspe
         return switch (((ConsoleBlock) state.getBlock()).type()) {
             case CALIBRATION_CHAMBER -> new Calibration(pos, state);
             case CABINET_CONSOLE -> new Cabinet(pos, state);
+            case DISPATCH_YARD -> new DispatchYard(pos, state);
         };
     }
     public static Component tr(String key, Object... args) {
@@ -91,6 +92,10 @@ public abstract class Facility extends BlockEntity implements MachineStatusInspe
     public java.util.List<ItemStack> workInProgress() { return java.util.List.of(); }
     public boolean running() { return condition == Condition.RUNNING; }
     public int comparator() { return running() ? 1 + (int) (13 * statusProgress()) : condition == Condition.COMPLETE ? 15 : 0; }
+    public float displayStep(float partial) {
+        return progress + (running() && level != null && level.isClientSide()
+                ? Math.clamp(level.getGameTime() - lastSend + partial, 0, interval()) : 0);
+    }
     public float motion(float partial) {
         return (clock % 7200) + (running() && level != null && level.isClientSide()
                 ? Math.clamp(level.getGameTime() - lastSend + partial, 0, 10) : 0);
@@ -117,6 +122,13 @@ public abstract class Facility extends BlockEntity implements MachineStatusInspe
     protected abstract Condition operate(ServerLevel server);
     protected boolean access(ServerPlayer user) { return false; }
     protected boolean clear(ServerPlayer user) { return false; }
+    public final boolean configure(ServerPlayer user, int code) {
+        if (!(level instanceof ServerLevel server) || code < 0 || code > 65535 || !bind(user) || !option(user, code)) return false;
+        changed();
+        send(server);
+        return true;
+    }
+    protected boolean option(ServerPlayer user, int code) { return false; }
     protected void stopped() { }
     protected boolean eligible(ServerLevel server) { return true; }
     protected boolean allowed(ServerPlayer user, Action action) { return true; }
@@ -134,7 +146,7 @@ public abstract class Facility extends BlockEntity implements MachineStatusInspe
         return switch (condition) {
             case RUNNING -> State.WORKING;
             case COMPLETE -> State.READY;
-            case HALTED, IDLE, BLUEPRINT -> State.IDLE;
+            case HALTED, IDLE, BLUEPRINT, ORDERING -> State.IDLE;
             default -> State.BLOCKED;
         };
     }

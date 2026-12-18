@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
+    "quantumindustries:dispatch_track",
+    "quantumindustries:dispatch_yard",
+    "quantumindustries:gantry_trolley",
+    "quantumindustries:gantry_rail",
     "quantumindustries:stock_reader",
     "quantumindustries:cabinet_console",
     "quantumindustries:calibration_chamber",
