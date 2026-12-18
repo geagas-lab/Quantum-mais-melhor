@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
+    "quantumindustries:core_reactor",
+    "quantumindustries:fe_outlet",
+    "quantumindustries:water_inlet",
+    "quantumindustries:converter_core",
+    "quantumindustries:pulse_window",
+    "quantumindustries:containment_band",
+    "quantumindustries:kiln_casing",
     "quantumindustries:dispatch_track",
     "quantumindustries:dispatch_yard",
     "quantumindustries:gantry_trolley",

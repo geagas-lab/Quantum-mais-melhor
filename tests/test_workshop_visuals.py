@@ -14,6 +14,13 @@ PROJECTS = EXPORTER["PROJECTS"]
 AXES = {"north": (0, 1), "south": (0, 1), "east": (2, 1), "west": (2, 1), "up": (0, 2), "down": (0, 2)}
 EPS = 1e-6
 ROTATIONS = {
+    "core_reactor": (2, {"regulator"}),
+    "fe_outlet": (2, set()),
+    "water_inlet": (2, set()),
+    "converter_core": (1, set()),
+    "pulse_window": (1, set()),
+    "containment_band": (1, set()),
+    "kiln_casing": (1, set()),
     "dispatch_track": (1, set()),
     "dispatch_yard": (1, {"drive"}),
     "gantry_trolley": (1, set()),

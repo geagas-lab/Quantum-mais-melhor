@@ -235,6 +235,15 @@ public class ModItems {
     public static final DeferredItem<BlockItem> GANTRY_TROLLEY = ITEMS.registerSimpleBlockItem(ModBlocks.GANTRY_TROLLEY);
     public static final DeferredItem<BlockItem> DISPATCH_YARD = ITEMS.registerSimpleBlockItem(ModBlocks.DISPATCH_YARD);
     public static final DeferredItem<BlockItem> DISPATCH_TRACK = ITEMS.registerSimpleBlockItem(ModBlocks.DISPATCH_TRACK);
+    public static final DeferredItem<BlockItem> KILN_CASING = ITEMS.registerSimpleBlockItem(ModBlocks.KILN_CASING);
+    public static final DeferredItem<BlockItem> CONTAINMENT_BAND = ITEMS.registerSimpleBlockItem(ModBlocks.CONTAINMENT_BAND);
+    public static final DeferredItem<BlockItem> PULSE_WINDOW = ITEMS.registerSimpleBlockItem(ModBlocks.PULSE_WINDOW);
+    public static final DeferredItem<BlockItem> CONVERTER_CORE = ITEMS.registerSimpleBlockItem(ModBlocks.CONVERTER_CORE);
+    public static final DeferredItem<BlockItem> WATER_INLET = ITEMS.registerSimpleBlockItem(ModBlocks.WATER_INLET);
+    public static final DeferredItem<BlockItem> FE_OUTLET = ITEMS.registerSimpleBlockItem(ModBlocks.FE_OUTLET);
+    public static final DeferredItem<BlockItem> CORE_REACTOR = ITEMS.registerSimpleBlockItem(ModBlocks.CORE_REACTOR);
+    public static final DeferredItem<Item> CORE_CHARGE = ITEMS.registerSimpleItem("core_charge");
+    public static final DeferredItem<Item> SPENT_MATRIX = ITEMS.registerSimpleItem("spent_matrix");
     public static final DeferredItem<Item> FLOUR = ITEMS.registerSimpleItem("flour");
     public static final DeferredItem<Item> WOOD_PULP = ITEMS.registerSimpleItem("wood_pulp");
     public static final DeferredItem<Item> BREAD_DOUGH = ITEMS.registerSimpleItem("bread_dough");

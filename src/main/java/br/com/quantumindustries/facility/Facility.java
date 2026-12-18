@@ -26,7 +26,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 public abstract class Facility extends BlockEntity implements MachineStatusInspectable {
     public enum Action { START, STOP, SMALLER, LARGER, PROJECT, BELOW, ABOVE, FIND, BUILD, FINS, MODE, ACCESS, CLEAR }
     public enum Condition {
-        BLUEPRINT, HALTED, IDLE, INPUT, OUTPUT, POWER, COOLANT, RETURNS, TEMP, RUNNING, COMPLETE, OWNER, LOST, LIMIT, NO_NETWORK, EXPORT, NO_RULE, ORDERING;
+        BLUEPRINT, HALTED, IDLE, INPUT, OUTPUT, POWER, COOLANT, RETURNS, TEMP, RUNNING, COMPLETE, OWNER, LOST, LIMIT, NO_NETWORK, EXPORT, NO_RULE, ORDERING, WATER, SATURATED, DISSIPATION, RESUME;
         public Component text() { return tr("state." + name().toLowerCase(Locale.ROOT)); }
     }
     protected UUID owner;
@@ -50,6 +50,7 @@ public abstract class Facility extends BlockEntity implements MachineStatusInspe
             case CALIBRATION_CHAMBER -> new Calibration(pos, state);
             case CABINET_CONSOLE -> new Cabinet(pos, state);
             case DISPATCH_YARD -> new DispatchYard(pos, state);
+            case CORE_REACTOR -> new CoreReactor(pos, state);
         };
     }
     public static Component tr(String key, Object... args) {
@@ -130,6 +131,7 @@ public abstract class Facility extends BlockEntity implements MachineStatusInspe
     }
     protected boolean option(ServerPlayer user, int code) { return false; }
     protected void stopped() { }
+    protected Condition resting() { return Condition.HALTED; }
     protected boolean eligible(ServerLevel server) { return true; }
     protected boolean allowed(ServerPlayer user, Action action) { return true; }
     protected void changed() { setChanged(); dirty = true; }
@@ -188,7 +190,7 @@ public abstract class Facility extends BlockEntity implements MachineStatusInspe
         }
         wait = 0;
         refresh(server);
-        if (complete() && !enabled) condition = Condition.HALTED;
+        if (complete() && !enabled) condition = resting();
         changed();
         send(server);
         return true;
@@ -228,7 +230,7 @@ public abstract class Facility extends BlockEntity implements MachineStatusInspe
         if (wait-- <= 0 || survey == null) {
             refresh(server);
             if (survey.ready()) {
-                if (!enabled) condition = Condition.HALTED;
+                if (!enabled) condition = resting();
                 else condition = operate(server);
             }
             if (!running()) stopped();

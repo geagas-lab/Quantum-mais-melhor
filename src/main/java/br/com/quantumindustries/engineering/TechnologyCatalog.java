@@ -109,9 +109,23 @@ public final class TechnologyCatalog {
         group(nodes, Family.PRODUCTS, 4, "optical_capsule:-", "raw_core:-", "calibrated_core:-", "control_case:-");
         group(nodes, Family.LOGISTICS, 4, "stock_reader");
         group(nodes, Family.LOGISTICS, 4, "dispatch_yard", "gantry_rail:dispatch_yard", "gantry_trolley:dispatch_yard", "dispatch_track:dispatch_yard");
+        group(nodes, Family.ELECTRICITY, 4, "core_reactor", "fe_outlet:core_reactor");
+        group(nodes, Family.HEAT, 4, "kiln_casing:core_reactor", "containment_band:core_reactor",
+                "pulse_window:core_reactor", "converter_core:core_reactor",
+                "water_inlet:core_reactor", "core_charge:core_reactor",
+                "spent_matrix:core_reactor");
         NODES = java.util.Collections.unmodifiableMap(nodes);
 
         var edges = new ArrayList<Edge>();
+        link(edges, Relation.POWER, "core_reactor>fe_outlet", "fe_outlet>copper_busbar");
+        link(edges, Relation.FLUID, "fluid_pipe>water_inlet", "water_inlet>core_reactor");
+        link(edges, Relation.ITEM, "core_charge>material_inlet", "material_inlet>core_reactor",
+                "core_reactor>material_outlet", "material_outlet>spent_matrix",
+                "spent_matrix>induction_crucible");
+        link(edges, Relation.PROCESS, "core_charge>core_reactor", "core_reactor>spent_matrix");
+        link(edges, Relation.HEAT, "cooling_fin>core_reactor");
+        link(edges, Relation.ENVIRONMENT, "kiln_casing>core_reactor", "containment_band>core_reactor",
+                "pulse_window>core_reactor", "converter_core>core_reactor");
         link(edges, Relation.POWER, "fe_inlet>dispatch_yard");
         link(edges, Relation.DATA, "data_socket>dispatch_yard", "dispatch_yard>quantum_computer");
         link(edges, Relation.ITEM, "material_inlet>dispatch_yard", "dispatch_yard>material_outlet");
@@ -266,6 +280,7 @@ public final class TechnologyCatalog {
                 "copper_busbar>insulated_conduit", "primitive_water_wheel>medium_water_wheel", "medium_water_wheel>large_water_wheel");
         EDGES = List.copyOf(edges);
         CHAINS = List.of(
+                chain("core_reactor", ChainKind.FLOW, "core_charge", "core_reactor", "fe_outlet", "copper_busbar"),
                 chain("dispatch", ChainKind.PRODUCTION, "bronze_gear", "gantry_trolley", "dispatch_yard", "material_outlet"),
                 chain("survey", ChainKind.PRODUCTION, "data_bus", "stock_reader", "quantum_computer"),
                 chain("calibrate", ChainKind.PRODUCTION, "optical_capsule", "circuit_engraver", "raw_core", "calibration_chamber",

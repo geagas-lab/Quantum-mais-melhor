@@ -261,3 +261,27 @@ No vídeo, a segunda saída mantém 16 barras de cobre. Ao retirar 12, confira o
 [Vídeo do Pátio](https://raw.githubusercontent.com/geagas-lab/Quantum-mais-melhor/download-oficina/oficina/patio.mp4) · [Console](../design/industrial/dispatch_yard.bbmodel) · [Carro](../design/industrial/gantry_trolley.bbmodel) · [Trilho](../design/industrial/gantry_rail.bbmodel) · [Mesa](../design/industrial/dispatch_track.bbmodel)
 
 Use `-PproductionPreview=yard` para o cenário visual e `bash tools/verify-expansion.sh yard` para o servidor com reinício, interrupção da ponte, falta de receita, saída obstruída, sinal de redstone e perda de rede.
+
+## Reator de Núcleo
+
+[![Três usinas, janela de conversão, alarme e medição da saída](qa/expansao/reator.jpg)](https://raw.githubusercontent.com/geagas-lab/Quantum-mais-melhor/download-oficina/oficina/reator.mp4)
+
+Uma Carga de Núcleo combina ametista, redstone e cerâmica refratária. A receita rende duas unidades. O reator converte cada unidade em eletricidade e uma Matriz Exaurida. As grandezas são regras fictícias do jogo.
+
+| Planta | Dissipadores de base → nominais | Potência de base → nominal | Pulsos e produção por carga | Água por carga |
+| --- | ---: | ---: | ---: | ---: |
+| 7×7×5 | 2 → 2 | 160 FE/t | 40 × 800 = 32.000 FE | 1.000 mB |
+| 9×9×7 | 2 → 4 | 145 → 290 FE/t | 36 × 1.450 = 52.200 FE | 1.800 mB |
+| 11×11×9 | 4 → 8 | 240 → 480 FE/t | 32 × 2.400 = 76.800 FE | 3.200 mB |
+
+1. Reserve a área atrás do console. Escolha a planta, confira **Materiais** e use o projetor por camada. Deixe o miolo vazio ao redor da coluna. Procure os pontos azuis das aletas nos quatro cantos.
+2. De frente para o console, forneça água no lado esquerdo da usina por tubos ou baldes na face da entrada. A capacidade é de 16 baldes. Conecte a rede elétrica no lado direito. A saída guarda 64.000 FE e fornece até 512 FE por tick entre cabo e consumidores externos.
+3. Na frente, ponha a carga à esquerda do console e recolha a matriz à direita. Ligue no perfil **Automático**. Se faltarem aletas opcionais, ele espaça os pulsos. **Nominal** exige a quantidade da tabela. **Redstone** acompanha o sinal junto ao console.
+4. Acompanhe o núcleo pela janela e a produção no painel. A margem compara os dissipadores instalados com os necessários para a potência plena. A energia gerada fica registrada mesmo depois de escoar. A Central da Fábrica lê o conteúdo **atual** das portas quando há Cabo de Dados junto ao console.
+5. Se a estrutura quebrar, faltar água ou a saída lotar durante a conversão, corrija a causa e clique em **Ligar**. Cada pulso concluído mantém seu crédito e seu gasto. A planta fica travada até o fim do lote. Desmontar o próprio console com uma conversão em curso devolve a matriz gasta.
+
+Para uma estação isolada, os 32.000 FE da versão pequena cabem na porta duas vezes. Para aproveitar uma carga inteira na grande, escoe pelo menos 12.800 FE durante o ciclo, começando com a saída vazia. Recicle duas matrizes com uma bola de argila no Cadinho de Indução para recuperar um Tijolo Refratário.
+
+[Vídeo da usina](https://raw.githubusercontent.com/geagas-lab/Quantum-mais-melhor/download-oficina/oficina/reator.mp4) · [Console](../design/industrial/core_reactor.bbmodel) · [Câmara](../design/industrial/converter_core.bbmodel) · [Visor](../design/industrial/pulse_window.bbmodel)
+
+Para reproduzir a cena, use `-PproductionPreview=reactor`. O cenário `bash tools/verify-expansion.sh reactor` monta em sobrevivência e reinicia o servidor com quatro pulsos registrados e 51 mB no tanque.

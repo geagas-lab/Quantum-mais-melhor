@@ -27,7 +27,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 
 public final class ConsoleBlock extends BaseEntityBlock {
     public enum Type {
-        CALIBRATION_CHAMBER, CABINET_CONSOLE, DISPATCH_YARD
+        CALIBRATION_CHAMBER, CABINET_CONSOLE, DISPATCH_YARD, CORE_REACTOR
     }
     private final Type type;
     public Type type() { return type; }

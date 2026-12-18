@@ -61,13 +61,17 @@ public final class FactorySurvey {
         return Math.clamp(Math.round(100 * machine.statusProgress()), 0, 100);
     }
     private int node(BlockEntity be, Component text, int fe, int capacity, int n2, int heat, int progress, boolean warn) {
+        return node(be, text, fe, capacity, n2, 0, heat, progress, warn);
+    }
+    private int node(BlockEntity be, Component text, int fe, int capacity, int n2, int water,
+                     int heat, int progress, boolean warn) {
         if (nodes.size() >= MAX_NODES) {
             flags |= PARTIAL;
             return -1;
         }
         if (!sources.add(be.getBlockPos())) return -1;
         nodes.add(new Node(be.getBlockPos(), be.getBlockState().getBlock().asItem(), text,
-                fe, capacity, n2, heat, progress, warn));
+                fe, capacity, n2, water, heat, progress, warn));
         return nodes.size() - 1;
     }
     private void lot(int node, ItemStack stack, Role role) {
@@ -155,7 +159,7 @@ public final class FactorySurvey {
         if (!allowed(site.getBlockPos()) || !site.ownedBy(user.getUUID())) { flags |= PARTIAL; return; }
         if (sources.contains(site.getBlockPos())) return;
         var parts = new ArrayList<ServiceHatch>();
-        int fe = 0, cap = 0, n2 = 0;
+        int fe = 0, cap = 0, n2 = 0, water = 0;
         for (var cell : site.plan().cells()) {
             if (!(cell.block() instanceof HatchBlock) || !allowed(cell.pos()) || hatches.contains(cell.pos())
                     || !(world.getBlockEntity(cell.pos()) instanceof ServiceHatch hatch)
@@ -165,8 +169,9 @@ public final class FactorySurvey {
             fe += hatch.energy();
             cap += hatch.capacity();
             n2 += hatch.coolant();
+            water += hatch.water();
         }
-        int id = node(site, site.statusDetail(), fe, cap, n2, site.heat(), percent(site),
+        int id = node(site, site.statusDetail(), fe, cap, n2, water, site.heat(), percent(site),
                 switch (site.condition()) { case RUNNING, IDLE, COMPLETE, HALTED, ORDERING -> false; default -> true; });
         for (var stack : site.workInProgress()) lot(id, stack, WORKING);
         for (var hatch : parts) {

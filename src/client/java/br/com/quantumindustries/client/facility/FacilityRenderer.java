@@ -188,6 +188,46 @@ public final class FacilityRenderer implements BlockEntityRenderer<Facility, Fac
             mesh.beam(new Vec3(.5, 1, 1.5), new Vec3(.5, 2, 1.5), .05 + pulse * .065, 0x77fff1, 245);
             ring(mesh, new Vec3(.5, 1.25 + pulse * .50, 1.5), .41, 0x83faff, .027);
             mesh.sparkle(new Vec3(.5, 1.5, 1.5), .24 + .21 * pulse, 0xffcc72);
+        } else if (f.assembly == ProcessAssembly.CORE_REACTOR) {
+            int r = 3 + f.tier;
+            Vec3 core = new Vec3(.5, r - .5, r + .5);
+            double pulse = .5 + .5 * Math.cos(f.motion * Math.TAU / 30);
+            double span = r - 2.13;
+            ring(mesh, core, .85 + pulse * .33, 0xffdc75, .18);
+            // Broken, luminous helices can be followed even through the window mullions.
+            for (int strand = 0; strand < 2; strand++) {
+                Vec3 previous = null;
+                for (int k = 0; k <= 32; k++) {
+                    double t = k / 32d;
+                    double a = Math.TAU * (f.motion / 60 + strand * .5 + t * 1.25);
+                    double radius = .79 + .6 * Math.sin(t * Math.PI) + .16 * pulse;
+                    Vec3 point = core.add(radius * Math.sin(a), (2 * t - 1) * (span * .83), radius * Math.cos(a));
+                    if (previous != null && k % 8 > 0) {
+                        mesh.beam(previous, point, .19, 0xff5017, 185);
+                        mesh.beam(previous, point, .085, 0xffd077, 240);
+                    }
+                    if (k % 8 == 1) mesh.sparkle(point, .19, 0xfffbcb);
+                    previous = point;
+                }
+            }
+            for (int side : new int[]{-1, 1}) {
+                double height = side * (.25 + span * pulse * .63);
+                ring(mesh, core.add(0, height, 0), 1.1 + span * .43, 0xff7526, .127);
+                for (int i = 0; i < 4; i++) {
+                    double a = (f.motion / 40 * side + i * .25) * Math.TAU;
+                    Vec3 tail = core.add(Math.sin(a) * 1.17, -.24 * side, Math.cos(a) * 1.17);
+                    Vec3 head = core.add(Math.sin(a + .8) * (1.1 + span * .43), height,
+                            Math.cos(a + .8) * (1.1 + span * .43));
+                    mesh.beam(tail, head, .14, 0xff9f2c, 217);
+                    mesh.sparkle(head, .31 + .18 * pulse, 0xffffb3);
+                }
+            }
+            for (int i = 0; i < 12; i++) {
+                double t = (f.motion / 45 + .083333 * i) % 1;
+                double a = Math.TAU * (t * .21 + .39 * i);
+                Vec3 p = core.add(.86 * Math.sin(a), span * (2 * t - 1), .86 * Math.cos(a));
+                mesh.beam(p, p.add(0, .32, 0), .046, 0xffbb40, (int) (250 * Math.sin(Math.PI * t)));
+            }
         } else if (f.assembly == ProcessAssembly.CABINET_CONSOLE) {
             int r = f.tier + 1;
             int tone = f.heat > 650 ? 0xff7145 : 0x54fcd9;

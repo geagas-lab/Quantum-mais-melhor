@@ -4,6 +4,7 @@ import br.com.quantumindustries.facility.Blueprint;
 import br.com.quantumindustries.facility.DispatchYard;
 import br.com.quantumindustries.orders.RequestPart;
 import br.com.quantumindustries.facility.Facility;
+import br.com.quantumindustries.facility.GeneratorFacility;
 import br.com.quantumindustries.facility.ServiceHatch;
 import br.com.quantumindustries.menu.FacilityMenu;
 import java.util.EnumMap;
@@ -262,6 +263,22 @@ public final class FacilityScreen extends QuiMachineScreen<FacilityMenu> {
         }
     }
 
+    private void generator(GuiGraphicsExtractor g, GeneratorFacility m) {
+        box(g, 13, 55, 153, 125, CRT);
+        fitted(g, tr("generator.delivery", m.lastOutput(), m.ratedPower()), 20, 62, 138, .94f, POWER);
+        fitted(g, tr("generator.buffer", m.charge(), ServiceHatch.CAPACITY), 20, 76, 138, .9f, TEXT);
+        bar(g, 20, 89, 137, 6, m.charge(), ServiceHatch.CAPACITY, POWER);
+        fitted(g, tr(m.wet() ? "generator.water" : "facility.coolant", m.supply()), 20, 103, 138, .98f, COLD);
+        fitted(g, tr("generator.feed", m.fluidCost(), m.pulseTicks()), 20, 116, 138, .93f, TEXT);
+        fitted(g, tr("generator.temp", m.heat() / 10, m.margin()), 20, 132, 138, .93f, m.margin() < 0 ? POWER : MINT);
+        bar(g, 20, 145, 137, 6, m.heat(), 1000, m.heat() > 650 ? HOT : GOOD);
+        fitted(g, tr("generator.fins", m.fins(), m.fullCooling()), 20, 160, 138, .93f, COLD);
+        for (int i = 0; i < 4; i++) fitted(g, m.line(i), 176, 61 + i * 17, 198, .96f, i == 0 ? ACCENT : TEXT);
+        fitted(g, tr("generator.next", m.pulseFE(), m.pulseTicks()), 176, 131, 198, .93f, COLD);
+        bar(g, 176, 146, 197, 7, m.condition() == Facility.Condition.COMPLETE ? m.duration() : m.progress(), m.duration(), MINT);
+        fitted(g, tr("generator.mode." + m.mode()), 176, 161, 198, .94f, POWER);
+    }
+
     private void work(GuiGraphicsExtractor g, Facility m) {
         box(g, 13, 55, 153, 125, CRT);
         fitted(g, tr("facility.energy"), 20, 63, 132, .93f, POWER);
@@ -307,6 +324,7 @@ public final class FacilityScreen extends QuiMachineScreen<FacilityMenu> {
         if (page == 1) map(g, m, mx, my);
         else if (page == 2) materials(g, m);
         else if (yard != null) yard.draw(g, (DispatchYard) m, mx, my, page == 3);
+        else if (m instanceof GeneratorFacility plant) generator(g, plant);
         else work(g, m);
         finish(g, mx, my, pt);
     }
