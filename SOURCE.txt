@@ -1,0 +1,6 @@
+Repositorio https://github.com/Vizinho-hn/Quantum-Industries
+Base main 63340e60d920b1b14a0202c38abc161db8499f9a
+Commit publicado b874bab000ae1f2cce2d7f49a23b6d893b7b31ae
+Build cliente NeoForge 26.1.2.125 / Minecraft 26.1.2
+Fonte Blockbench 5.2.4, atlas 64x64
+JAR cliente sem harnesses de teste
